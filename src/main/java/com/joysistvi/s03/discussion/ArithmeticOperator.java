@@ -1,5 +1,5 @@
 
-package com.joysistvi.s04.discussion;
+package com.joysistvi.s03.discussion;
 
 public class ArithmeticOperator {
 
