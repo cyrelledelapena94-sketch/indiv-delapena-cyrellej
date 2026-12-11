@@ -2,7 +2,7 @@
 package com.joysistvi.s09.acivity;
 import java.util.Scanner;
 
-public class GradesAverageReport_Activity {
+public class GradesAverageReport_Activity{
 
     public static void main(String[] args) {
 
