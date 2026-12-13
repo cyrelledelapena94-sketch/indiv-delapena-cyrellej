@@ -1,88 +1,87 @@
-
 package com.joysistvi.s09.acivity;
+
 import java.util.Scanner;
 
-public class GradesAverageReport_Activity{
+public class GradesAverageReport_Activity {
 
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in); // purpose nito para mabasa ng user input
+        Scanner scan = new Scanner(System.in);
 
-        System.out.print("Enter number of students: "); // dito na hinihingi ung bulang ng estudyante
-        int studentCount = input.nextInt();
-        System.out.print("Enter number of subjects: "); // dito naman bilang ng subject
-        int subjectCount = input.nextInt();
+        // Kukunin kung ilan students at subjects
+        System.out.print("Enter number of students: ");
+        int students = scan.nextInt();
 
-        // Gumagawa ng array para paglagyan ng pangalan ng bawat subject
-        String[] subjects = new String[subjectCount]; // array toh purpose nito para malagyan ung bawat sub ng name
+        System.out.print("Enter number of subjects: ");
+        int subjects = scan.nextInt();
+        scan.nextLine();
 
-        String[] studentNames = new String[studentCount];
-        int[][] grades = new int[studentCount][subjectCount]; // dito nag declare ako ng 20 array
+        // Array para sa subject names
+        String[] subjectNames = new String[subjects];
 
-        System.out.println("\nEnter subject names:"); // naglagay rin ako para hingin name nila
-        for (int i = 0; i < subjectCount; i++) {
+        System.out.println("\nEnter subject names:");
 
-
-            System.out.print("Subject " + (i + 1) + ": "); // mag p print toh tas makikta ilan na
-            subjects[i] = input.next();
+        for (int i = 0; i < subjects; i++) {
+            System.out.print("Subject " + (i + 1) + ": ");
+            subjectNames[i] = scan.nextLine();
         }
 
-         // uulitin lang naman ulit same process lag=ng dun sa nauna
-        for (int i = 0; i < studentCount; i++) {
+        // Array para sa student names
+        String[] studentNames = new String[students];
+
+        // 2D array para sa grades
+        int[][] grades = new int[students][subjects];
+
+        // Pagkuha ng student names at grades
+        for (int i = 0; i < students; i++) {
+
             System.out.print("\nName of Student " + (i + 1) + ": ");
-            input.nextLine();
-            studentNames[i] = input.nextLine();
+            studentNames[i] = scan.nextLine();
+
             System.out.println("Enter grades for each subject:");
-            for (int j = 0; j < subjectCount; j++) {
 
+            for (int j = 0; j < subjects; j++) {
 
-                System.out.print(subjects[j] + ": ");
-
-                grades[i][j] = input.nextInt();
+                System.out.print(subjectNames[j] + ": ");
+                grades[i][j] = scan.nextInt();
             }
+
+            scan.nextLine();
         }
 
-        // Nagpapakita ng pamagat ng report
+        // Grades Report
         System.out.println("\nGrades Report");
 
-        // Nagpapakita ng heading para sa pangalan ng estudyante
-        System.out.printf("%-15s", "Student");
+        System.out.print("Student\t");
 
-        // Ipinapakita ang pangalan ng bawat subject sa report
-        for (int j = 0; j < subjectCount; j++) {
-            System.out.printf("%-15s", subjects[j]);
+        // Header ng subjects
+        for (int i = 0; i < subjects; i++) {
+            System.out.print(subjectNames[i] + "\t");
         }
 
-        // Ipinapakita ang heading para sa average
-        System.out.printf("%-15s%n", "Average");
+        System.out.println("Average");
 
-        // Ipinapakita ang bawat estudyante at ang kanilang grades
-        for (int i = 0; i < studentCount; i++) {
+        // Pag-display ng data
+        for (int i = 0; i < students; i++) {
 
-            // Nagdedeklara ng variable para sa kabuuang grades ng estudyante
-            int sum = 0;
+            double total = 0;
 
-            // Ipinapakita ang pangalan ng estudyante
-            System.out.printf("%-15s", studentNames[i]);
+            System.out.print(studentNames[i] + "\t");
 
-            // Iniikot ang grades ng kasalukuyang estudyante
-            for (int j = 0; j < subjectCount; j++) {
+            for (int j = 0; j < subjects; j++) {
 
-                // Idinadagdag ang grade sa kabuuang suma
-                sum += grades[i][j];
-
-                // Ipinapakita ang grade ng estudyante sa bawat subject
-                System.out.printf("%-15d", grades[i][j]);
+                System.out.print(grades[i][j] + "\t");
+                total += grades[i][j];
             }
 
-            // Kinukuha ang average gamit ang decimal data type
-            double average = (double) sum / subjectCount;
+            double average = total / subjects;
 
-            // Ipinapakita ang average na may dalawang decimal places
-            System.out.printf("%-15.2f%n", average);
+            // Dalawang decimal places
+            System.out.printf("%.2f", average);
+
+            System.out.println();
         }
 
-        // Isinasara ang Scanner pagkatapos gamitin
-        input.close();
+        scan.close();
     }
 }
