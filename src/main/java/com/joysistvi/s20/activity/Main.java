@@ -38,9 +38,9 @@ public class Main {
     // ==========================================
 
     static void viewAllAlbums() {
-        String query = "SELECT albums.id, albums.name, albums.year, artistss.name AS artistss_name " +
+        String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artists_name " +
                 "FROM albums " +
-                "JOIN artistss ON albums.artistss_id = artistss.id " +
+                "JOIN artists ON albums.artists_id = artists.id " +
                 "WHERE albums.is_archived = 0";
 
         try (Connection conn = connect();
@@ -48,7 +48,7 @@ public class Main {
              ResultSet res = stmnt.executeQuery(query)) {
 
             System.out.println("\n----- Active Albums -----");
-            System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artistss Name");
+            System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artists Name");
 
             boolean hasRows = false;
             while (res.next()) {
@@ -57,7 +57,7 @@ public class Main {
                         res.getInt("id"),
                         res.getString("name"),
                         res.getInt("year"),
-                        res.getString("artistss_name"));
+                        res.getString("artists_name"));
             }
 
             if (!hasRows) {
@@ -68,15 +68,15 @@ public class Main {
         }
     }
 
-    static void createAlbum(String name, int year, int artistssId) {
-        String query = "INSERT INTO albums (name, year, artistss_id) VALUES (?, ?, ?)";
+    static void createAlbum(String name, int year, int artistsId) {
+        String query = "INSERT INTO albums (name, year, artists_id) VALUES (?, ?, ?)";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
 
             prep.setString(1, name);
             prep.setInt(2, year);
-            prep.setInt(3, artistssId);
+            prep.setInt(3, artistsId);
 
             int rowsAffected = prep.executeUpdate();
             if (rowsAffected > 0) {
@@ -90,15 +90,15 @@ public class Main {
         }
     }
 
-    static void updateAlbum(int id, String name, int year, int artistssId) {
-        String query = "UPDATE albums SET name = ?, year = ?, artistss_id = ? WHERE id = ?";
+    static void updateAlbum(int id, String name, int year, int artistsId) {
+        String query = "UPDATE albums SET name = ?, year = ?, artists_id = ? WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
 
             prep.setString(1, name);
             prep.setInt(2, year);
-            prep.setInt(3, artistssId);
+            prep.setInt(3, artistsId);
             prep.setInt(4, id);
 
             int rowsAffected = prep.executeUpdate();
@@ -134,9 +134,9 @@ public class Main {
     }
 
     static void searchAlbums(String keyword) {
-        String query = "SELECT albums.id, albums.name, albums.year, artistss.name AS artistss_name " +
+        String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artists_name " +
                 "FROM albums " +
-                "JOIN artistss ON albums.artistss_id = artistss.id " +
+                "JOIN artists ON albums.artists_id = artists.id " +
                 "WHERE albums.name LIKE ? AND albums.is_archived = 0";
 
         try (Connection conn = connect();
@@ -146,7 +146,7 @@ public class Main {
 
             try (ResultSet res = prep.executeQuery()) {
                 System.out.println("\n----- Album Search Result: '" + keyword + "' -----");
-                System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artistss Name");
+                System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artists Name");
 
                 boolean hasRows = false;
                 while (res.next()) {
@@ -155,7 +155,7 @@ public class Main {
                             res.getInt("id"),
                             res.getString("name"),
                             res.getInt("year"),
-                            res.getString("artistss_name"));
+                            res.getString("artists_name"));
                 }
 
                 if (!hasRows) {
@@ -168,9 +168,9 @@ public class Main {
     }
 
     static void viewArchivedAlbums() {
-        String query = "SELECT albums.id, albums.name, albums.year, artistss.name AS artistss_name " +
+        String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artists_name " +
                 "FROM albums " +
-                "JOIN artistss ON albums.artistss_id = artistss.id " +
+                "JOIN artists ON albums.artists_id = artists.id " +
                 "WHERE albums.is_archived = 1";
 
         try (Connection conn = connect();
@@ -178,7 +178,7 @@ public class Main {
              ResultSet res = stmnt.executeQuery(query)) {
 
             System.out.println("\n----- Archived Albums -----");
-            System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artistss Name");
+            System.out.printf("%-4s %-25s %-8s %-20s%n", "ID", "Album Name", "Year", "artists Name");
 
             boolean hasRows = false;
             while (res.next()) {
@@ -187,7 +187,7 @@ public class Main {
                         res.getInt("id"),
                         res.getString("name"),
                         res.getInt("year"),
-                        res.getString("artistss_name"));
+                        res.getString("artists_name"));
             }
 
             if (!hasRows) {
