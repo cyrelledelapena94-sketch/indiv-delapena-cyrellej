@@ -1,87 +1,79 @@
 package com.joysistvi.s09.acivity;
 
 import java.util.Scanner;
+import java.util.Locale;
 
 public class GradesAverageReport_Activity {
 
     public static void main(String[] args) {
 
-        Scanner scan = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        scanner.useLocale(Locale.US);
 
-        // Kukunin kung ilan students at subjects
         System.out.print("Enter number of students: ");
-        int students = scan.nextInt();
+        int studentCount = scanner.nextInt();
 
         System.out.print("Enter number of subjects: ");
-        int subjects = scan.nextInt();
-        scan.nextLine();
+        int subjectCount = scanner.nextInt();
+        scanner.nextLine();
 
-        // Array para sa subject names
-        String[] subjectNames = new String[subjects];
+        if (studentCount <= 0 || subjectCount <= 0) {
+            System.out.println("Number of students and subjects must be greater than zero.");
+            return;
+        }
+
+        String[] studentNames = new String[studentCount];
+        String[] subjectNames = new String[subjectCount];
+        double[][] grades = new double[studentCount][subjectCount];
+        double[] averages = new double[studentCount];
 
         System.out.println("\nEnter subject names:");
 
-        for (int i = 0; i < subjects; i++) {
+        for (int i = 0; i < subjectCount; i++) {
             System.out.print("Subject " + (i + 1) + ": ");
-            subjectNames[i] = scan.nextLine();
+            subjectNames[i] = scanner.nextLine();
         }
 
-        // Array para sa student names
-        String[] studentNames = new String[students];
-
-        // 2D array para sa grades
-        int[][] grades = new int[students][subjects];
-
-        // Pagkuha ng student names at grades
-        for (int i = 0; i < students; i++) {
+        for (int i = 0; i < studentCount; i++) {
 
             System.out.print("\nName of Student " + (i + 1) + ": ");
-            studentNames[i] = scan.nextLine();
+            studentNames[i] = scanner.nextLine();
 
             System.out.println("Enter grades for each subject:");
 
-            for (int j = 0; j < subjects; j++) {
+            double sum = 0;
 
+            for (int j = 0; j < subjectCount; j++) {
                 System.out.print(subjectNames[j] + ": ");
-                grades[i][j] = scan.nextInt();
+                grades[i][j] = scanner.nextDouble();
+                sum += grades[i][j];
             }
 
-            scan.nextLine();
+            scanner.nextLine();
+            averages[i] = sum / subjectCount;
         }
 
-        // Grades Report
         System.out.println("\nGrades Report");
 
-        System.out.print("Student\t");
+        System.out.print("Student");
 
-        // Header ng subjects
-        for (int i = 0; i < subjects; i++) {
-            System.out.print(subjectNames[i] + "\t");
+        for (int i = 0; i < subjectCount; i++) {
+            System.out.print("\t" + subjectNames[i]);
         }
 
-        System.out.println("Average");
+        System.out.println("\tAverage");
 
-        // Pag-display ng data
-        for (int i = 0; i < students; i++) {
+        for (int i = 0; i < studentCount; i++) {
 
-            double total = 0;
+            System.out.print(studentNames[i]);
 
-            System.out.print(studentNames[i] + "\t");
-
-            for (int j = 0; j < subjects; j++) {
-
-                System.out.print(grades[i][j] + "\t");
-                total += grades[i][j];
+            for (int j = 0; j < subjectCount; j++) {
+                System.out.print("\t" + grades[i][j]);
             }
 
-            double average = total / subjects;
-
-            // Dalawang decimal places
-            System.out.printf("%.2f", average);
-
-            System.out.println();
+            System.out.printf(Locale.US, "\t%.2f%n", averages[i]);
         }
 
-        scan.close();
+        scanner.close();
     }
 }

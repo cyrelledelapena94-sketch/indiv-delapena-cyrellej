@@ -5,7 +5,7 @@ public class Ballpen extends Pen {
     private double pointSize;
 
     public Ballpen(String brand, String color, double weightInGrams, double pointSize) {
-        super(brand, color, weightInGrams, "2B");
+        super(brand, color, weightInGrams);
         this.pointSize = pointSize;
     }
 
@@ -34,8 +34,8 @@ public class Ballpen extends Pen {
 
     @Override
     public String toString() {
-        return "Type: Ballpen\n" +
-                super.toString() +
-                "\nPoint Size: " + pointSize;
+        return "Type: Ballpen\n"
+                + super.toString()
+                + "\nPoint Size: " + pointSize;
     }
 }

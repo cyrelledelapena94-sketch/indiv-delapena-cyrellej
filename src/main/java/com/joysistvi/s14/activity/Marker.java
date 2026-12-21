@@ -1,8 +1,7 @@
 package com.joysistvi.s14.activity;
 
-public class Marker extends pen {
+public class Marker extends Pen {
 
-    // permanent ba o hindi
     private boolean permanent;
 
     public Marker(String brand, String color, double weightInGrams, boolean permanent) {
@@ -25,8 +24,8 @@ public class Marker extends pen {
 
     @Override
     public String toString() {
-        return "Type: Marker\n" +
-                super.toString() +
-                "\nPermanent: " + (permanent ? "Yes" : "No");
+        return "Type: Marker\n"
+                + super.toString()
+                + "\nPermanent: " + (permanent ? "Yes" : "No");
     }
 }

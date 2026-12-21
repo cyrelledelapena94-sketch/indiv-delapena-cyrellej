@@ -2,12 +2,11 @@ package com.joysistvi.s15.activity;
 
 public class Pen {
 
-    // info ng pen
     private String brand;
     private String color;
     private double weightInGrams;
 
-    public Pen(String brand, String color, double weightInGrams, String s) {
+    public Pen(String brand, String color, double weightInGrams) {
         this.brand = brand;
         this.color = color;
         this.weightInGrams = weightInGrams;
@@ -49,19 +48,8 @@ public class Pen {
         System.out.println("Preparing the pen to write.");
     }
 
-    // overloaded methods
     public void write(String text) {
         System.out.println("Writing \"" + text + "\" with a pen.");
     }
 
     public void write(String text, String inkColor) {
-        System.out.println("Writing \"" + text + "\" in " + inkColor + " ink with a pen.");
-    }
-
-    @Override
-    public String toString() {
-        return "Brand: " + brand +
-                "\nColor: " + color +
-                "\nWeight in Grams: " + weightInGrams;
-    }
-}

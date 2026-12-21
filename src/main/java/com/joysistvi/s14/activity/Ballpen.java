@@ -1,12 +1,11 @@
 package com.joysistvi.s14.activity;
 
-public class Ballpen extends pen {
+public class Ballpen extends Pen {
 
-    // size ng tip
     private double pointSize;
 
     public Ballpen(String brand, String color, double weightInGrams, double pointSize) {
-        setPointSize(brand, color, weightInGrams);
+        super(brand, color, weightInGrams);
         this.pointSize = pointSize;
     }
 
@@ -25,8 +24,8 @@ public class Ballpen extends pen {
 
     @Override
     public String toString() {
-        return "Type: Ballpen\n" +
-                super.toString() +
-                "\nPoint Size: " + pointSize;
+        return "Type: Ballpen\n"
+                + super.toString()
+                + "\nPoint Size: " + pointSize;
     }
 }

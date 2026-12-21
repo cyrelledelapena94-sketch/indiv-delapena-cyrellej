@@ -1,13 +1,12 @@
 package com.joysistvi.s14.activity;
 
-public class pen {
+public class Pen {
 
-    // basic info ng pen
     private String brand;
     private String color;
     private double weightInGrams;
 
-    public pen(String brand, String color, double weightInGrams) {
+    public Pen(String brand, String color, double weightInGrams) {
         this.brand = brand;
         this.color = color;
         this.weightInGrams = weightInGrams;
@@ -43,9 +42,8 @@ public class pen {
 
     @Override
     public String toString() {
-        return "Brand: " + brand +
-                "\nColor: " + color +
-                "\nWeight in Grams: " + weightInGrams;
+        return "Brand: " + brand
+                + "\nColor: " + color
+                + "\nWeight in Grams: " + weightInGrams;
     }
-
 }

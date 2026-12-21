@@ -1,8 +1,7 @@
 package com.joysistvi.s14.activity;
 
-public class Pencil extends pen {
+public class Pencil extends Pen {
 
-    // hardness ng pencil
     private String hardness;
 
     public Pencil(String brand, String color, double weightInGrams, String hardness) {
@@ -25,8 +24,8 @@ public class Pencil extends pen {
 
     @Override
     public String toString() {
-        return "Type: Pencil\n" +
-                super.toString() +
-                "\nHardness: " + hardness;
+        return "Type: Pencil\n"
+                + super.toString()
+                + "\nHardness: " + hardness;
     }
 }

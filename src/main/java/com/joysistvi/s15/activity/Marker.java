@@ -5,7 +5,7 @@ public class Marker extends Pen {
     private boolean permanent;
 
     public Marker(String brand, String color, double weightInGrams, boolean permanent) {
-        super(brand, color, weightInGrams, "2B");
+        super(brand, color, weightInGrams);
         this.permanent = permanent;
     }
 
@@ -34,8 +34,8 @@ public class Marker extends Pen {
 
     @Override
     public String toString() {
-        return "Type: Marker\n" +
-                super.toString() +
-                "\nPermanent: " + (permanent ? "Yes" : "No");
+        return "Type: Marker\n"
+                + super.toString()
+                + "\nPermanent: " + (permanent ? "Yes" : "No");
     }
 }
