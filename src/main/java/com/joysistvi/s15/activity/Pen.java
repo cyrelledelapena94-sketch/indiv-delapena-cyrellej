@@ -53,3 +53,7 @@ public class Pen {
     }
 
     public void write(String text, String inkColor) {
+
+
+    }
+}
