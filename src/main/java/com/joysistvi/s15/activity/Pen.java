@@ -53,7 +53,13 @@ public class Pen {
     }
 
     public void write(String text, String inkColor) {
+        System.out.println("Writing \"" + text + "\" in " + inkColor + " ink with a pen.");
+    }
 
-
+    @Override
+    public String toString() {
+        return "Brand: " + brand
+                + "\nColor: " + color
+                + "\nWeight in Grams: " + weightInGrams;
     }
 }
