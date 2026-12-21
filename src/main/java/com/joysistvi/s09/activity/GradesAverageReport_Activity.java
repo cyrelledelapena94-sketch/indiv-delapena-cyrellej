@@ -1,4 +1,4 @@
-package com.joysistvi.s09.acivity;
+package com.joysistvi.s09.activity;
 
 import java.util.Scanner;
 import java.util.Locale;
